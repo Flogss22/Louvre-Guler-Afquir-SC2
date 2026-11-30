@@ -2,11 +2,9 @@ Le Mystère du Louvre
 
 Jeu d'enquête policière en Python qui se joue dans le terminal. On joue un détective qui doit retrouver qui a volé quatre bijoux dans la Galerie d'Apollon du Louvre. A chaque nouvelle partie le type d'affaire, le coupable et le complice changent.
 
-Contributeurs : Guler et Afquir, groupe SC2.
+Installation : cloner le dépôt avec git clone https://github.com/Flogss22/Louvre-Guler-Afquir-SC2.git puis aller dans le dossier.
 
-Installation : cloner le dépôt avec git clone https://github.com/Flogss22/Louvre-Guler-Afquir-SC2.git puis aller dans le dossier. Il faut seulement Python 3, aucune bibliothèque à installer.
-
-Utilisation : lancer python3 main.py depuis la racine du projet, entrer son nom puis suivre les instructions.
+Utilisation : lancer python3 main.py depuis le dossier, entrer son nom puis suivre les instructions.
 
 Fonctionnalités : génération aléatoire de l'affaire, gestion des suspects, interrogatoires, découverte et analyse des indices, mini-jeux, six chapitres, sauvegarde et reprise de l'enquête, accusation finale.
 
