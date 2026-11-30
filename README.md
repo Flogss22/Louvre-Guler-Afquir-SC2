@@ -1,29 +1,23 @@
-# Le Mystère du Louvre
+Le Mystère du Louvre
 
-Jeu d'enquête policière textuel en Python, jouable dans le terminal. Le détective enquête sur la disparition de quatre bijoux de la Galerie d'Apollon. Le coupable, l'éventuel complice et le type d'affaire changent à chaque partie.
+Jeu d'enquête policière en Python qui se joue dans le terminal. On joue un détective qui doit retrouver qui a volé quatre bijoux dans la Galerie d'Apollon du Louvre. A chaque nouvelle partie le type d'affaire, le coupable et le complice changent.
 
-## Lancer le jeu
+Contributeurs : Guler et Afquir, groupe SC2.
 
-Depuis la racine du projet :
+Installation : cloner le dépôt avec git clone https://github.com/Flogss22/Louvre-Guler-Afquir-SC2.git puis aller dans le dossier. Il faut seulement Python 3, aucune bibliothèque à installer.
 
-```bash
-python3 main.py
-```
+Utilisation : lancer python3 main.py depuis la racine du projet, entrer son nom puis suivre les instructions.
 
-## Organisation
+Fonctionnalités : génération aléatoire de l'affaire, gestion des suspects, interrogatoires, découverte et analyse des indices, mini-jeux, six chapitres, sauvegarde et reprise de l'enquête, accusation finale.
 
-- `main.py` : saisie du nom du détective et lancement
-- `jeu.py` : génération de l'affaire et enchaînement des chapitres
-- `enquete.py` : interrogatoires
-- `personnages.py` : visiteurs et employés
-- `indices.py` : indices et scores de suspicion
-- `mini_jeux.py` : les quatre mini-jeux
-- `sauvegarde.py` : sauvegarde et reprise d'une partie
-- `utils.py` : lecture/écriture des fichiers et tri
-- `data/` : fichiers JSON du jeu
+Journal de bord :
+Étape 1 : création de la structure du projet, des modules utils, personnages, sauvegarde, main et du chapitre 1 de jeu.
 
-## Règles
+Répartition des tâches : à compléter.
 
-L'enquête se déroule en six chapitres : découverte du vol, inspection de la scène, interrogatoires, analyse des indices, reconstitution chronologique et accusation finale. La partie est sauvegardée à la fin de chaque chapitre et peut être reprise au lancement suivant.
+Tests :
+Le nom du détective ne peut pas être vide.
+La génération d'une affaire a été testée plusieurs fois : le total des bijoux fait bien 20600000 euros, les scores de départ sont entre 5 et 30, il n'y a pas de coupable dans un faux vol, un complice seulement dans un vol avec complice et un visiteur piégé seulement dans une mise en scène.
+La sauvegarde et la reprise fonctionnent : on reprend au bon chapitre avec le même scénario.
 
-Les types d'affaire possibles sont `voleur_unique`, `voleur_complice`, `mise_en_scene` et `faux_vol`.
+Bugs connus : aucun pour l'instant.
