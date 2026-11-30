@@ -1,3 +1,6 @@
 __pycache__/
 .DS_Store
 .idea/
+data/verite_partie.json
+data/journal_enquete.txt
+data/rapport_final.txt
