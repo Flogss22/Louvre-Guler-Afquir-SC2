@@ -1,5 +1,5 @@
-from personnages import VISITEURS
-from utils import charger_fichier
+from personnages import VISITEURS, CODES
+from utils import charger_fichier, trier
 
 
 def choisir_indices(type_affaire):
@@ -53,3 +53,45 @@ def cartes_trouvees(detective, verite):
             carte["innocente"] = innocente
             cartes.append(carte)
     return cartes
+
+
+def analyser(detective, verite):
+    scores = {}
+    for code in verite["scores_de_base"]:
+        scores[code] = verite["scores_de_base"][code]
+    for carte in cartes_trouvees(detective, verite):
+        for code in carte["implique"]:
+            scores[code] = scores[code] + 15
+            if scores[code] > 100:
+                scores[code] = 100
+        for code in carte["innocente"]:
+            scores[code] = scores[code] - 20
+            if scores[code] < 0:
+                scores[code] = 0
+    hypotheses = []
+    for code in scores:
+        if scores[code] >= 70:
+            hypotheses.append(f"{CODES[code]} : très suspect — concentrez vos recherches.")
+        elif scores[code] >= 45:
+            hypotheses.append(f"{CODES[code]} : suspect — à interroger en priorité.")
+        elif scores[code] <= 10:
+            hypotheses.append(f"{CODES[code]} : quasiment innocenté.")
+    detective["hypotheses"] = hypotheses
+    return scores
+
+
+def afficher_cartes(detective, verite):
+    for carte in cartes_trouvees(detective, verite):
+        print(f"  ◈ {carte['titre']}")
+        print(f"    {carte['texte']}")
+
+
+def afficher_scores(scores):
+    print("--- Scores de suspicion (sur 100) ---")
+    classement = trier(scores)
+    for i in range(len(classement)):
+        nom = CODES[classement[i][0]]
+        ligne = "  " + nom + " " * (24 - len(nom)) + str(classement[i][1])
+        if i == 0:
+            ligne = ligne + " ◄"
+        print(ligne)
