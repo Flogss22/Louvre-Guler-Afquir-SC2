@@ -88,9 +88,9 @@ def debuter_enquete(detective):
     if verite is None:
         verite = _generer_partie()
         contexte = {"interroges": []}
-    chapitres = [_chapitre1]
-    while detective["chapitre"] <= len(chapitres):
-        chapitres[detective["chapitre"] - 1](detective, contexte, verite)
+    while detective["chapitre"] <= 1:
+        if detective["chapitre"] == 1:
+            _chapitre1(detective, contexte, verite)
         sauvegarde.sauvegarder(detective, contexte, verite)
     if detective["chapitre"] > 6:
         sauvegarde.effacer()
