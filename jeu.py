@@ -3,6 +3,7 @@ import time
 
 import sauvegarde
 from indices import choisir_indices
+from mini_jeux import enigme_logique
 from personnages import VISITEURS, EMPLOYES, CODES
 from utils import charger_fichier, ecrire_json, noter_au_journal
 
@@ -50,6 +51,12 @@ def _afficher_etat(detective, verite):
     print(f"Indices trouvés ({len(indices)}/{len(choisir_indices(verite['type_affaire']))}) : {', '.join(indices)}")
 
 
+def _relever_indice(detective, code, verite):
+    if code in choisir_indices(verite["type_affaire"]) and code not in detective["indices_trouves"]:
+        detective["indices_trouves"].append(code)
+        print(f"[+ Indice {code} ajouté à votre dossier]")
+
+
 def _chapitre1(detective, contexte, verite):
     print("\n" + "=" * 62)
     print("CHAPITRE 1 — DÉCOUVERTE DU VOL")
@@ -74,6 +81,33 @@ def _chapitre1(detective, contexte, verite):
     entrer()
 
 
+def _chapitre2(detective, contexte, verite):
+    print("\n" + "=" * 62)
+    print("CHAPITRE 2 — INSPECTION DE LA SCÈNE")
+    print("=" * 62 + "\n")
+    print("La scène est bouclée, rubalises déployées. Vous examinez les vitrines :")
+    print("les serrures V12, V14, V16 et V18 présentent des micro-rayures récentes,")
+    print("et le système d'alarme a été neutralisé de 23 h 52 à 00 h 01.\n")
+    time.sleep(1)
+    _relever_indice(detective, "I01", verite)
+    print("Seule une personne connaissant le code de maintenance a pu agir ainsi.\n")
+    time.sleep(1)
+    print("Le directeur vous confie les accès : « Ouvrez la salle des caméras pour")
+    print("consulter les enregistrements de la nuit. »")
+    if enigme_logique(detective):
+        print("\nLa salle des caméras est ouverte.")
+        resultat = "ouvre la salle des caméras avec le code"
+    else:
+        print("\nLa porte cède sous le pied-de-biche.")
+        resultat = "force la porte de la salle des caméras"
+    print("Les images sont copiées ; leur analyse demandera quelques heures")
+    print("(elle sera disponible au chapitre 4).")
+    noter_au_journal(f"[{time.strftime('%d/%m/%Y %H:%M:%S')}] Chapitre 2 : "
+                     f"le détective {detective['nom']} relève l'indice I01 et {resultat}.")
+    detective["chapitre"] = 3
+    entrer()
+
+
 def debuter_enquete(detective):
     verite = None
     if sauvegarde.verifier():
@@ -88,9 +122,11 @@ def debuter_enquete(detective):
     if verite is None:
         verite = _generer_partie()
         contexte = {"interroges": []}
-    while detective["chapitre"] <= 1:
+    while detective["chapitre"] <= 2:
         if detective["chapitre"] == 1:
             _chapitre1(detective, contexte, verite)
+        elif detective["chapitre"] == 2:
+            _chapitre2(detective, contexte, verite)
         sauvegarde.sauvegarder(detective, contexte, verite)
     if detective["chapitre"] > 6:
         sauvegarde.effacer()
