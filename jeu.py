@@ -2,8 +2,9 @@ import random
 import time
 
 import sauvegarde
+from enquete import trouver_personne, interroger
 from indices import choisir_indices
-from mini_jeux import enigme_logique
+from mini_jeux import enigme_logique, mots_cles
 from personnages import VISITEURS, EMPLOYES, CODES
 from utils import charger_fichier, ecrire_json, noter_au_journal
 
@@ -108,6 +109,46 @@ def _chapitre2(detective, contexte, verite):
     entrer()
 
 
+def _chapitre3(detective, contexte, verite):
+    print("\n" + "=" * 62)
+    print("CHAPITRE 3 — INTERROGATOIRES")
+    print("=" * 62 + "\n")
+    print("Sept visiteurs étaient présents au musée durant la nuit :")
+    for visiteur in VISITEURS:
+        print(f" {visiteur[0]} — {visiteur[1]} ({visiteur[2]})")
+    print("Cinq employés étaient de service :")
+    for employe in EMPLOYES:
+        print(f" {employe[0]} — {employe[1]} ({employe[2]})")
+    print("\nInterrogez les personnes une à une. Tapez un code (V01 à V07, E01 à")
+    print("E05), 'aide' pour rappeler la liste, ou 'suite' pour passer au chapitre suivant.")
+    saisie = ""
+    while saisie != "suite":
+        saisie = input("\nCode : ").strip().lower()
+        if saisie == "aide":
+            print(" Visiteurs : V01 à V07. Employés : E01 à E05.")
+        elif saisie != "suite":
+            code = saisie.upper()
+            categorie, nom, role = trouver_personne(code)
+            if categorie is None:
+                print(f" Code inconnu : {code}. Tapez 'aide' pour voir les codes.")
+            else:
+                interroger(detective, code, verite, contexte)
+    print("\nAvant de quitter le musée, un gardien vous remet le registre de nuit")
+    print("retrouvé sur une clé USB dans le bureau de la sécurité.")
+    _relever_indice(detective, "I03", verite)
+    if mots_cles(detective):
+        _relever_indice(detective, "I04", verite)
+    else:
+        print("Le registre reste inexploitable.")
+    if "I05" in choisir_indices(verite["type_affaire"]):
+        print("\nEn recoupant les déclarations, vous repérez une contradiction nette.")
+        _relever_indice(detective, "I05", verite)
+    noter_au_journal(f"[{time.strftime('%d/%m/%Y %H:%M:%S')}] Chapitre 3 : le détective "
+                     f"{detective['nom']} interroge {len(contexte['interroges'])} personne(s).")
+    detective["chapitre"] = 4
+    entrer()
+
+
 def debuter_enquete(detective):
     verite = None
     if sauvegarde.verifier():
@@ -122,11 +163,13 @@ def debuter_enquete(detective):
     if verite is None:
         verite = _generer_partie()
         contexte = {"interroges": []}
-    while detective["chapitre"] <= 2:
+    while detective["chapitre"] <= 3:
         if detective["chapitre"] == 1:
             _chapitre1(detective, contexte, verite)
         elif detective["chapitre"] == 2:
             _chapitre2(detective, contexte, verite)
+        elif detective["chapitre"] == 3:
+            _chapitre3(detective, contexte, verite)
         sauvegarde.sauvegarder(detective, contexte, verite)
     if detective["chapitre"] > 6:
         sauvegarde.effacer()
