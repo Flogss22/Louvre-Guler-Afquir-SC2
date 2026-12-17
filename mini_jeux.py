@@ -55,3 +55,34 @@ def mots_cles(detective):
             print(f"Ce n'est pas ce mot (-2 points, {tentatives} tentative(s) restante(s)). Indice : {enigme['indice']}")
     print(f"Ce n'est pas ce mot (-2 points). Le mot-clé était « {enigme['reponse']} ».")
     return False
+
+
+def incoherence(detective, verite):
+    enigme = _charger_enigme("E03")
+    version = {}
+    for v in enigme["versions"]:
+        if v["type"] == verite["type_affaire"]:
+            version = v
+    if version == {}:
+        return False
+    print("\n--- DÉTECTION D'INCOHÉRENCES ---")
+    print(version["question"])
+    for lettre in version["choix"]:
+        print(f"  {lettre}. {version['choix'][lettre]}")
+    tentatives = 3
+    while tentatives > 0:
+        choix = input("Votre choix (A, B ou C) : ").strip().upper()
+        if choix not in version["choix"]:
+            print("Choix invalide : tapez A, B ou C.")
+        elif choix == version["bonne_reponse"]:
+            print("Incohérence identifiée : vous savez désormais interpréter ces éléments.")
+            detective["score"] = detective["score"] + 10
+            return True
+        else:
+            tentatives = tentatives - 1
+            detective["score"] = detective["score"] - 3
+            if tentatives > 0:
+                print(f"Ce n'est pas la bonne explication (-3 points, {tentatives} tentative(s) restante(s)).")
+    print(f"Ce n'est pas la bonne explication (-3 points). La bonne réponse était "
+          f"{version['bonne_reponse']}. {version['choix'][version['bonne_reponse']]}")
+    return False
